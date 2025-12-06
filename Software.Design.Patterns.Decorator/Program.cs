@@ -17,6 +17,10 @@ notificationEmailDecorator.SetObject(smsService);
 Console.WriteLine(notificationEmailDecorator.SendSMS("123", "123", "123"));
 
 // SetObject can also take another decorator containing the object forming recursive behavior
-NotificationEmailDecorator notificationEmailDecorator2 = new NotificationEmailDecorator();
+// This allowed us to add recursive behavior 
+// like adding another responsibility to our added responsibility
+// This pattern is like wrapping a box with a gift box and then wrapping our gift box with a decoration
+// the pattern is a recursive wrapper for functionalities
+AbstractDecorator notificationEmailDecorator2 = new NotificationWhatsappDecorator();
 notificationEmailDecorator2.SetObject(notificationEmailDecorator);
 Console.WriteLine(notificationEmailDecorator2.SendSMS("321","321","321"));
